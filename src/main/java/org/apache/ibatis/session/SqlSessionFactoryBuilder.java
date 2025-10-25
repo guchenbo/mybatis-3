@@ -15,17 +15,19 @@
  */
 package org.apache.ibatis.session;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.Reader;
-import java.util.Properties;
-
 import org.apache.ibatis.builder.xml.XMLConfigBuilder;
 import org.apache.ibatis.exceptions.ExceptionFactory;
 import org.apache.ibatis.executor.ErrorContext;
 import org.apache.ibatis.session.defaults.DefaultSqlSessionFactory;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.Reader;
+import java.util.Properties;
+
 /**
+ * 多个重载的build方法，通过XMLConfigBuilder对象解析xml配置文件
+ * 然后构建SqlSessionFactory
  * Builds {@link SqlSession} instances.
  *
  * @author Clinton Begin
@@ -88,6 +90,12 @@ public class SqlSessionFactoryBuilder {
     }
   }
 
+    /**
+     * 最终都调用这个方法
+     *
+     * @param config
+     * @return
+     */
   public SqlSessionFactory build(Configuration config) {
     return new DefaultSqlSessionFactory(config);
   }
